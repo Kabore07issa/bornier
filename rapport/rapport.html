@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bornier, rapport technique</title>
+<style>
+  @font-face { font-family: R; src: url(../assets/polices/roboto-regular.ttf); }
+  @font-face { font-family: R; font-weight: 500; src: url(../assets/polices/roboto-medium.ttf); }
+  @font-face { font-family: R; font-weight: 700; src: url(../assets/polices/roboto-bold.ttf); }
+  @font-face { font-family: C; font-weight: 700; src: url(../assets/polices/robotocondensed-bold.ttf); }
+  @page { size: A4; margin: 17mm 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font: 10.3pt/1.48 R, sans-serif; color: #1A2730; margin: 0; }
+  h1, h2, h3 { font-family: C, sans-serif; line-height: 1.15; }
+  h1 { font-size: 34pt; margin: 0; }
+  h2 { font-size: 18pt; color: #153B50; margin: 0 0 3.5mm; }
+  h3 { font-size: 12pt; margin: 5mm 0 1.5mm; }
+  p { margin: 0 0 2.6mm; }
+  ul { margin: 0 0 3mm; padding-left: 5mm; }
+  li { margin-bottom: 1mm; }
+  section.page { break-before: page; }
+  .tete { display: flex; align-items: center; gap: 6mm; padding-bottom: 5mm; margin-bottom: 6mm; border-bottom: 1.2mm solid #F5B700; }
+  .tete img { width: 24mm; height: 24mm; border-radius: 5mm; }
+  .tete p { margin: 1mm 0 0; color: #4A5963; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.1pt; margin: 1mm 0 3.5mm; }
+  th { text-align: left; font-weight: 700; border-bottom: .5mm solid #153B50; padding: 1.2mm 2mm 1.2mm 0; }
+  td { border-bottom: .2mm solid #CBD4DA; padding: 1.1mm 2mm 1.1mm 0; vertical-align: top; }
+  tr { break-inside: avoid; }
+  td.dom { font-weight: 700; white-space: nowrap; }
+  code { font-family: Consolas, monospace; font-size: .92em; }
+  pre { font: 8.7pt/1.5 Consolas, monospace; background: #EDF1F4; padding: 3mm 4mm; border-radius: 1.5mm; margin: 1mm 0 3mm; }
+  mark { background: #FFE38A; padding: 0 1mm; font-weight: 500; }
+  .captures { display: flex; gap: 5mm; margin: 4mm 0 1.5mm; }
+  .captures img { flex: 1; min-width: 0; border: .2mm solid #A9B5BD; border-radius: 1.5mm; }
+  .legende { font-size: 8.8pt; color: #4A5963; }
+  .couleur { display: inline-block; width: 3.4mm; height: 3.4mm; border-radius: .6mm; vertical-align: -.5mm; margin-right: 1mm; }
+  svg text { font-family: R, sans-serif; font-size: 11px; }
+</style>
+</head>
+<body>
+
+<section>
+  <div class="tete">
+    <img src="../assets/icone/icone.png" alt="">
+    <div>
+      <h1>Bornier</h1>
+      <p>Rapport technique du projet TechKit, TS EIT. Groupe : <mark>à compléter</mark></p>
+    </div>
+  </div>
+
+  <h2>1. L'application et son identité</h2>
+  <p>Bornier rassemble sur un téléphone ce dont un technicien EIT a besoin pendant une intervention : douze calculateurs, un carnet pour garder la trace du travail et un catalogue de matériel. Les calculateurs et le carnet fonctionnent sans Internet, le catalogue aussi dès le premier téléchargement.</p>
+  <p>Le nom et l'apparence viennent du bornier électrique, ces blocs vissés sur un rail où arrivent les fils d'une armoire. L'accueil en dessine un. Chaque domaine y garde sa couleur de fil dans toute l'application :
+    <span class="couleur" style="background:#B4500B"></span>orange pour l'électronique,
+    <span class="couleur" style="background:#1F62B8"></span>bleu pour les réseaux,
+    <span class="couleur" style="background:#7440A0"></span>violet pour les télécoms.
+    Les résultats apparaissent en grand sur un fond vert pâle, comme sur l'écran d'un multimètre, pour être lus à bout de bras.</p>
+  <div class="captures">
+    <img src="../captures/01_accueil.png" alt="">
+    <img src="../captures/05_ipv4.png" alt="">
+    <img src="../captures/08_carnet.png" alt="">
+    <img src="../captures/15_accueil_sombre.png" alt="">
+  </div>
+  <p class="legende">Accueil, calculateur IPv4, carnet et thème sombre. Images dessinées par Flutter à partir du code de l'application.</p>
+</section>
+
+<section class="page">
+  <h2>2. Architecture</h2>
+  <svg viewBox="0 0 660 268" width="100%" role="img" aria-label="Schéma de navigation">
+    <g stroke="#6B7B86" stroke-width="1.3" fill="none">
+      <path d="M330 38V62M55 62H605M55 62V82M165 62V82M275 62V82M385 62V82M495 62V82M605 62V82"/>
+      <path d="M55 112V134M165 112V134M275 112V134M385 112V134M495 112V134"/>
+      <path d="M55 206V240H385V206" stroke-dasharray="4 3"/><path d="M165 206V240M275 206V240" stroke-dasharray="4 3"/>
+      <path d="M380 213l5-7 5 7" />
+    </g>
+    <g text-anchor="middle" font-weight="700" fill="#fff">
+      <rect x="270" y="8" width="120" height="30" rx="4" fill="#153B50"/><text x="330" y="27">Accueil</text>
+      <rect x="5" y="82" width="100" height="30" rx="4" fill="#B4500B"/><text x="55" y="101">Électronique</text>
+      <rect x="115" y="82" width="100" height="30" rx="4" fill="#1F62B8"/><text x="165" y="101">Réseaux</text>
+      <rect x="225" y="82" width="100" height="30" rx="4" fill="#7440A0"/><text x="275" y="101">Télécoms</text>
+      <rect x="335" y="82" width="100" height="30" rx="4" fill="#4A5963"/><text x="385" y="101">Carnet</text>
+      <rect x="445" y="82" width="100" height="30" rx="4" fill="#4A5963"/><text x="495" y="101">Catalogue</text>
+      <rect x="555" y="82" width="100" height="30" rx="4" fill="#4A5963"/><text x="605" y="101">Réglages</text>
+    </g>
+    <g fill="#EDF1F4" stroke="#A9B5BD">
+      <rect x="5" y="134" width="100" height="72" rx="4"/><rect x="115" y="134" width="100" height="72" rx="4"/><rect x="225" y="134" width="100" height="72" rx="4"/><rect x="335" y="134" width="100" height="72" rx="4"/><rect x="445" y="134" width="100" height="72" rx="4"/>
+    </g>
+    <g text-anchor="middle" fill="#1A2730">
+      <text x="55" y="166">5 outils et le</text><text x="55" y="182">module libre</text>
+      <text x="165" y="174">3 outils</text><text x="275" y="174">3 outils</text>
+      <text x="385" y="158">Détail</text><text x="385" y="174">Formulaire</text><text x="385" y="190">Statistiques</text>
+      <text x="495" y="174">Fiche matériel</text>
+      <text x="220" y="257">« Enregistrer dans le carnet » ouvre le formulaire avec le calcul déjà rempli</text>
+    </g>
+  </svg>
+  <p>Six zones et l'accueil sont trop nombreux pour une barre du bas : nous avons choisi un menu latéral (<code>Drawer</code>). Passer d'une zone à l'autre ne les empile pas : <code>pushAndRemoveUntil</code> ne garde que l'accueil dessous, donc le bouton retour d'une zone y ramène toujours.</p>
+
+  <h3>Organisation des dossiers</h3>
+  <pre>lib/calculs/      formules en Dart pur, aucun import Flutter
+lib/modeles/      Intervention, ElementCatalogue, ResultatCalcul
+lib/donnees/      stockage, carnet, catalogue, réglages, connexion, export CSV
+lib/ecrans/       un dossier par zone, et la page commune aux calculateurs
+lib/composants/   champs de saisie, afficheur, menu, bornier de l'accueil
+lib/theme/        couleurs, thème clair, thème sombre</pre>
+  <p>Les dépendances vont dans un seul sens : un écran utilise les données et les calculs, jamais l'inverse. Un écran lit la saisie, appelle une fonction du noyau et affiche ce qu'elle renvoie.</p>
+  <p>Les douze calculateurs partagent un même widget, <code>PageCalculateur</code>. Il valide le formulaire, lance le calcul, traduit les exceptions en messages et propose l'enregistrement dans le carnet. Un nouvel outil ne décrit que ses champs et son calcul.</p>
+  <h3>Gestion de l'état</h3>
+  <p>Nous utilisons seulement les outils de Flutter vus en cours. <code>setState</code> gère l'état d'un seul écran. Le carnet, le catalogue et les réglages sont des <code>ChangeNotifier</code> écoutés par des <code>ListenableBuilder</code>. Un <code>InheritedWidget</code>, <code>AccesDonnees</code>, les rend accessibles à tous les écrans.</p>
+</section>
+
+<section class="page">
+  <h2>3. Le noyau de calcul</h2>
+  <table>
+    <tr><th>Domaine</th><th>Fonction</th><th>Formule ou méthode</th><th>Valeur vérifiée par un test</th></tr>
+    <tr><td class="dom" rowspan="6" style="color:#B4500B">Électronique</td><td><code>decoderResistance</code></td><td>chiffres × multiplicateur</td><td>jaune violet rouge or : 4 700 Ω, 5 %</td></tr>
+    <tr><td><code>tension, courant, resistance</code></td><td>U = R × I</td><td>12 V et 470 Ω : 25,53 mA</td></tr>
+    <tr><td><code>puissance</code></td><td>P = U × I</td><td>12 V et 25 mA : 0,3 W</td></tr>
+    <tr><td><code>diviseurTension</code></td><td>Vs = Ve × R2 / (R1 + R2)</td><td>5 V, 10 kΩ, 20 kΩ : 3,3333 V</td></tr>
+    <tr><td><code>resistanceLed</code></td><td>R = (Vcc − Vf) / I</td><td>5 V, 2 V, 20 mA : 150 Ω et 60 mW</td></tr>
+    <tr><td><code>constanteTempsRC, frequenceCoupureRC</code></td><td>τ = R × C ; f = 1 / (2πRC)</td><td>1 kΩ et 100 nF : 1 591,5 Hz</td></tr>
+    <tr><td class="dom" rowspan="3" style="color:#1F62B8">Réseaux</td><td><code>calculerReseau</code></td><td>adresse ET masque ; réseau OU masque inversé</td><td>192.168.10.77/26 : réseau .64, diffusion .127, 62 hôtes</td></tr>
+    <tr><td><code>decouperReseau</code></td><td>préfixe + log₂(n)</td><td>192.168.1.0/24 en 4 réseaux /26</td></tr>
+    <tr><td><code>convertirBase</code></td><td>bases 2, 10, 16 avec <code>BigInt</code></td><td>255 : 11111111 ; FF : 255</td></tr>
+    <tr><td class="dom" rowspan="4" style="color:#7440A0">Télécoms</td><td><code>dbmVersMw, mwVersDbm</code></td><td>mW = 10^(dBm / 10)</td><td>30 dBm : 1 000 mW ; 100 mW : 20 dBm</td></tr>
+    <tr><td><code>affaiblissementEspaceLibre</code></td><td>20 log d + 20 log f + 32,44</td><td>10 km, 2 400 MHz : 120,04 dB</td></tr>
+    <tr><td><code>bilanLiaison</code></td><td>Prx = Ptx + Gtx + Grx − FSPL − pertes</td><td>10 km : marge 5,96 dB ; 30 km : −3,59 dB</td></tr>
+    <tr><td><code>dureeTransfert</code></td><td>t = taille × 8 / débit</td><td>100 Mo à 20 Mbit/s : 40 s</td></tr>
+    <tr><td class="dom">Module libre</td><td><code>choisirSection</code></td><td>S = 2 × ρ × L × I / ΔU</td><td>48 V, 10 A, 20 m, 3 % : 10 mm²</td></tr>
+  </table>
+
+  <h3>Résultats des tests</h3>
+  <table>
+    <tr><th>Partie testée</th><th>Tests</th><th>Réussis</th></tr>
+    <tr><td>Électronique</td><td>22</td><td>22</td></tr>
+    <tr><td>Réseaux</td><td>16</td><td>16</td></tr>
+    <tr><td>Télécoms</td><td>10</td><td>10</td></tr>
+    <tr><td>Module libre</td><td>7</td><td>7</td></tr>
+    <tr><td>Lecture et écriture des nombres</td><td>8</td><td>8</td></tr>
+    <tr><td><b>Total du noyau</b> (20 demandés)</td><td><b>63</b></td><td><b>63</b></td></tr>
+    <tr><td>Données : carnet, réglages, catalogue, export</td><td>12</td><td>12</td></tr>
+    <tr><td>Écrans : navigation, saisies fausses, suppression, grande police</td><td>8</td><td>8</td></tr>
+  </table>
+  <p>Une entrée invalide lève une <code>ArgumentError</code> (valeur impossible) ou une <code>FormatException</code> (texte illisible). Les tests vérifient aussi ces refus : division par zéro, adresse IPv4 mal formée, préfixe hors limites, puissance nulle, couleur à une mauvaise place.</p>
+</section>
+
+<section class="page">
+  <h2>4. Les données</h2>
+  <h3>Le carnet</h3>
+  <p>Une intervention contient un identifiant, une date, un site, un domaine, un type, une description, un statut, une durée, une liste de matériel et, si besoin, un calcul lié. La liste est transformée en JSON et écrite avec <code>shared_preferences</code> à chaque changement.</p>
+  <p>Si le texte enregistré devient illisible, l'application le met de côté et démarre avec un carnet vide au lieu de se bloquer. Une suppression demande une confirmation, puis peut être annulée. Le carnet s'exporte en CSV vers une autre application.</p>
+
+  <h3>Le catalogue</h3>
+  <p>Le catalogue est un fichier JSON publié sur Internet. Chaque élément a un identifiant, un nom, une catégorie, une description et des caractéristiques, avec un prix et une photo facultatifs. Adresse publique : <mark>à compléter après publication</mark></p>
+
+  <h3>Stratégie de cache</h3>
+  <p>Principe : montrer tout de suite ce qui est sur le téléphone, et ne remplacer le cache que par un fichier complet et valide.</p>
+  <table>
+    <tr><th>Situation</th><th>Ce que fait l'application</th><th>Ce que voit l'utilisateur</th></tr>
+    <tr><td>Premier lancement</td><td>Télécharge, vérifie, puis enregistre le texte et la date</td><td>Indicateur de chargement, puis « Données à jour »</td></tr>
+    <tr><td>Lancement suivant</td><td>Lit le cache, sans attendre le réseau</td><td>« Données hors ligne du… »</td></tr>
+    <tr><td>Actualisation demandée</td><td>Télécharge avec un délai maximal de 10 secondes</td><td>Le catalogue reste affiché pendant ce temps</td></tr>
+    <tr><td>Pas de réseau, erreur du serveur, fichier invalide</td><td>Garde l'ancien cache intact</td><td>La cause de l'échec et la date des données affichées</td></tr>
+  </table>
+  <p>Les favoris sont enregistrés à part, par identifiant : une mise à jour du catalogue ne les efface pas.</p>
+  <div class="captures" style="width:72%">
+    <img src="../captures/09_detail.png" alt="">
+    <img src="../captures/12_catalogue.png" alt="">
+    <img src="../captures/18_catalogue_hors_ligne.png" alt="">
+  </div>
+  <p class="legende">Détail d'une intervention avec son calcul lié, catalogue à jour, puis catalogue après un échec du réseau.</p>
+</section>
+
+<section class="page">
+  <h2>5. Module libre et enquête de terrain</h2>
+  <h3>Module libre : la section d'un câble</h3>
+  <p><b>Le besoin.</b> Sur une ligne basse tension un peu longue, comme une antenne alimentée en 48 V ou une caméra en 12 V, un câble trop fin fait chuter la tension. L'équipement redémarre ou ne s'allume pas. Le technicien doit choisir la bonne section avant d'acheter le câble.</p>
+  <p><b>La démarche.</b> L'utilisateur donne la tension, le courant, la longueur, la chute admise et le matériau. La section minimale est S = 2 × ρ × L × I / ΔU. Le facteur 2 compte l'aller et le retour du courant. ρ vaut 0,0225 Ω·mm²/m pour le cuivre et 0,036 pour l'aluminium, des valeurs majorées pour un câble chaud. L'application propose ensuite la section du commerce égale ou supérieure, de 0,5 à 120 mm².</p>
+  <p><b>Le résultat.</b> Pour 48 V, 10 A, 20 m et 3 % de chute, le calcul donne 6,25 mm². Il faut donc poser du 10 mm², avec une chute réelle de 0,90 V, soit 1,88 %. Sept tests couvrent ce module. <b>La limite :</b> l'outil ne vérifie pas l'échauffement du câble, et l'écran le rappelle sous le résultat.</p>
+  <h3>Enquête de terrain</h3>
+  <p><mark>À compléter par le groupe après la visite : lieu, date, personne rencontrée, déroulement et ce que vous avez appris.</mark></p>
+  <table>
+    <tr><th>N°</th><th>Équipement relevé</th><th>Catégorie</th><th>Caractéristiques</th></tr>
+    <tr><td>1</td><td><mark>à compléter</mark></td><td></td><td></td></tr>
+    <tr><td>2</td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td></tr>
+    <tr><td>4</td><td></td><td></td><td></td></tr><tr><td>5</td><td></td><td></td><td></td></tr>
+    <tr><td>6</td><td></td><td></td><td></td></tr><tr><td>7</td><td></td><td></td><td></td></tr>
+    <tr><td>8</td><td></td><td></td><td></td></tr><tr><td>9</td><td></td><td></td><td></td></tr>
+    <tr><td>10</td><td></td><td></td><td></td></tr>
+  </table>
+  <h3>Trois interventions réalistes</h3>
+  <table>
+    <tr><th>Intervention</th><th>Calcul lié</th></tr>
+    <tr><td>Réseau séparé pour 40 postes d'une salle informatique</td><td>IPv4 192.168.10.77/26 : réseau 192.168.10.64</td></tr>
+    <tr><td>Vérification d'une liaison Wi-Fi entre deux bâtiments</td><td>10 km à 2400 MHz : marge 5,96 dB, liaison possible</td></tr>
+    <tr><td>Remplacement du voyant d'une alimentation 5 V</td><td>LED 2 V, 20 mA sous 5 V : 150 Ω, 60 mW</td></tr>
+  </table>
+</section>
+
+<section class="page">
+  <h2>6. Bilan</h2>
+  <h3>Difficultés et solutions</h3>
+  <table>
+    <tr><th style="width:46%">Difficulté</th><th>Solution</th></tr>
+    <tr><td>Les arrondis des nombres décimaux donnaient 10,000000000000002 mm² au lieu de 10, et l'outil choisissait un câble de 16 mm².</td><td>La comparaison accepte un écart d'un milliardième. Un test vérifie ce cas.</td></tr>
+    <tr><td>Une saisie énorme, comme 10³⁰⁸, donnait un résultat infini impossible à afficher.</td><td><code>verifierFini</code> refuse ce résultat, et l'écran affiche un message.</td></tr>
+    <tr><td>Des listes déroulantes débordaient de l'écran.</td><td>Un test de widget l'a révélé. Elles utilisent maintenant toute la largeur disponible.</td></tr>
+    <tr><td>Le retour devait ramener à l'accueil même après plusieurs changements de zone.</td><td><code>pushAndRemoveUntil</code> ne garde que l'accueil sous la zone ouverte. Un test le vérifie.</td></tr>
+    <tr><td>La compilation Android échouait, car un composant (NDK) manquait.</td><td>Un dossier SDK complet et séparé est utilisé pour ce projet.</td></tr>
+  </table>
+  <h3>Répartition du travail</h3>
+  <table>
+    <tr><th style="width:34%">Membre</th><th>Parties réalisées</th></tr>
+    <tr><td><mark>à compléter</mark></td><td><mark>à compléter</mark></td></tr>
+    <tr><td>&nbsp;</td><td></td></tr><tr><td>&nbsp;</td><td></td></tr><tr><td>&nbsp;</td><td></td></tr><tr><td>&nbsp;</td><td></td></tr>
+  </table>
+  <h3>Ce que nous avons appris</h3>
+  <p><mark>À compléter par le groupe, avec vos propres mots.</mark></p>
+  <h3>Pistes d'amélioration</h3>
+  <ul>
+    <li>Joindre à une intervention une photo prise sur place.</li>
+    <li>Tenir compte de l'échauffement et du mode de pose dans le choix d'un câble.</li>
+    <li>Relire un fichier CSV exporté, pour changer de téléphone sans perdre le carnet.</li>
+    <li>Passer à une base SQLite si le carnet atteint plusieurs milliers d'interventions.</li>
+  </ul>
+</section>
+</body>
+</html>
