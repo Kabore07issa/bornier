@@ -14,7 +14,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'outils_test.dart';
+import 'outils.dart';
 
 const _url = 'https://exemple.test/catalogue.json';
 

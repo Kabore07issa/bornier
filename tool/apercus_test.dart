@@ -1,8 +1,11 @@
+// Cet outil se lance comme un test, mais hors du dossier test/ : l'analyse ne
+// le reconnaît donc pas comme tel.
+// ignore_for_file: invalid_use_of_visible_for_testing_member
+// ignore_for_file: invalid_use_of_protected_member
 import 'dart:io';
 
 import 'package:bornier/donnees/exemples.dart';
 import 'package:bornier/donnees/reglages.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -10,7 +13,7 @@ import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../test/outils_test.dart';
+import '../test/outils.dart';
 
 /// Dessine les écrans dans captures/, sans téléphone :
 /// `flutter test --update-goldens tool/apercus_test.dart`

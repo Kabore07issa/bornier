@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'outils_test.dart';
+import 'outils.dart';
 
 /// Un téléphone d'entrée de gamme : 360 x 720 points.
 void _petitTelephone(WidgetTester tester) {
