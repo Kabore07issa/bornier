@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "mise_a_jour": "2026-12-30",
+  "elements": [
+    {
+      "id": "r01",
+      "nom": "Câble UTP catégorie 6",
+      "categorie": "reseau",
+      "description": "Câble à paires torsadées pour réseaux Ethernet Gigabit.",
+      "caracteristiques": { "debit_max": "1 Gbit/s", "longueur_max": "100 m", "paires": "4" },
+      "prix_indicatif_fcfa": 350
+    },
+    {
+      "id": "r02",
+      "nom": "Connecteur RJ45",
+      "categorie": "reseau",
+      "description": "Connecteur à sertir au bout d'un câble Ethernet.",
+      "caracteristiques": { "contacts": "8", "câblage": "T568A ou T568B", "outil": "Pince à sertir" },
+      "prix_indicatif_fcfa": 100
+    },
+    {
+      "id": "r03",
+      "nom": "Commutateur Gigabit 8 ports",
+      "categorie": "reseau",
+      "description": "Relie les équipements d'un même réseau local.",
+      "caracteristiques": { "ports": "8", "débit_par_port": "1 Gbit/s", "norme": "IEEE 802.3ab" },
+      "prix_indicatif_fcfa": 18000
+    },
+    {
+      "id": "r04",
+      "nom": "Routeur Wi-Fi 5",
+      "categorie": "reseau",
+      "description": "Partage l'accès Internet par câble et par Wi-Fi.",
+      "caracteristiques": { "norme": "IEEE 802.11ac", "bandes": "2,4 GHz et 5 GHz", "sécurité": "WPA2" },
+      "prix_indicatif_fcfa": 25000
+    },
+    {
+      "id": "r05",
+      "nom": "Injecteur PoE",
+      "categorie": "reseau",
+      "description": "Alimente une caméra ou un point d'accès par le câble réseau.",
+      "caracteristiques": { "norme": "IEEE 802.3af", "puissance_max": "15,4 W", "tension": "44 à 57 V" },
+      "prix_indicatif_fcfa": 12000
+    },
+    {
+      "id": "c01",
+      "nom": "Résistance 1/4 W",
+      "categorie": "composant",
+      "description": "Résistance à couche de carbone, valeur lue par le code des couleurs.",
+      "caracteristiques": { "puissance": "0,25 W", "tolérance": "5 %", "série": "E24" },
+      "prix_indicatif_fcfa": 25
+    },
+    {
+      "id": "c02",
+      "nom": "Diode 1N4007",
+      "categorie": "composant",
+      "description": "Diode de redressement pour alimentations.",
+      "caracteristiques": { "tension_inverse_max": "1000 V", "courant_moyen": "1 A", "boîtier": "DO-41" },
+      "prix_indicatif_fcfa": 50
+    },
+    {
+      "id": "c03",
+      "nom": "Régulateur 7805",
+      "categorie": "composant",
+      "description": "Fournit une tension fixe de 5 V. Un dissipateur est nécessaire au-delà de quelques centaines de mA.",
+      "caracteristiques": { "tension_de_sortie": "5 V", "courant_max": "1,5 A", "boîtier": "TO-220" },
+      "prix_indicatif_fcfa": 300
+    },
+    {
+      "id": "c04",
+      "nom": "Transistor 2N2222A",
+      "categorie": "composant",
+      "description": "Transistor NPN pour la commutation et l'amplification de petits signaux.",
+      "caracteristiques": { "type": "NPN", "tension_collecteur_émetteur_max": "40 V", "gain_typique": "100 à 300" },
+      "prix_indicatif_fcfa": 100
+    },
+    {
+      "id": "c05",
+      "nom": "Circuit intégré NE555",
+      "categorie": "composant",
+      "description": "Temporisateur : la durée dépend d'une résistance et d'un condensateur.",
+      "caracteristiques": { "alimentation": "4,5 à 16 V", "courant_de_sortie_max": "200 mA", "boîtier": "DIP-8" },
+      "prix_indicatif_fcfa": 250
+    },
+    {
+      "id": "t01",
+      "nom": "Câble coaxial RG-58",
+      "categorie": "telecom",
+      "description": "Câble souple pour relier une radio à son antenne sur une courte distance.",
+      "caracteristiques": { "impédance": "50 Ω", "diamètre": "5 mm", "usage": "Radio" },
+      "prix_indicatif_fcfa": 500
+    },
+    {
+      "id": "t02",
+      "nom": "Câble coaxial RG-6",
+      "categorie": "telecom",
+      "description": "Câble pour la télévision et la réception par satellite.",
+      "caracteristiques": { "impédance": "75 Ω", "diamètre": "7 mm", "connecteur": "Type F" },
+      "prix_indicatif_fcfa": 400
+    },
+    {
+      "id": "t03",
+      "nom": "Fibre optique monomode G.652",
+      "categorie": "telecom",
+      "description": "Fibre pour les longues distances et l'accès à Internet.",
+      "caracteristiques": { "cœur_et_gaine": "9/125 µm", "longueurs_d'onde": "1310 et 1550 nm", "perte_typique": "0,2 dB/km à 1550 nm" },
+      "prix_indicatif_fcfa": 600
+    },
+    {
+      "id": "t04",
+      "nom": "Antenne directive 2,4 GHz",
+      "categorie": "telecom",
+      "description": "Antenne pour une liaison Wi-Fi point à point.",
+      "caracteristiques": { "gain": "12 dBi", "impédance": "50 Ω", "connecteur": "Type N" },
+      "prix_indicatif_fcfa": 22000
+    }
+  ]
+}
