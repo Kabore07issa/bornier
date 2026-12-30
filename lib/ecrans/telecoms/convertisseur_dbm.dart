@@ -35,14 +35,13 @@ class _EcranConvertisseurDbmState extends State<EcranConvertisseurDbm> {
     final (depart, arrivee) = _depuisDbm
         ? (texteDbm, texteMw)
         : (texteMw, texteDbm);
+    final adapte = formaterAvecPrefixe(mw / 1000, 'W', decimales);
     return ResultatCalcul(
       libelle: _depuisDbm ? 'Puissance en mW' : 'Puissance en dBm',
       valeur: arrivee,
       lignes: [
-        LigneResultat(
-          'Avec le préfixe adapté',
-          formaterAvecPrefixe(mw / 1000, 'W', decimales),
-        ),
+        // Inutile de répéter un résultat déjà bien lisible en mW.
+        if (adapte != texteMw) LigneResultat('Avec le préfixe adapté', adapte),
       ],
       resume: 'Puissance $depart = $arrivee',
     );
