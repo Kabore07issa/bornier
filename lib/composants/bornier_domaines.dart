@@ -26,7 +26,7 @@ class BornierDomaines extends StatelessWidget {
       children: [
         const Positioned(left: 0, right: 0, child: _Rail()),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 14),
           child: Row(
             children: [
               for (final borne in bornes) Expanded(child: _Module(borne)),
@@ -68,7 +68,7 @@ class _Module extends StatelessWidget {
       children: [
         _Fil(couleur: fil),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 1),
+          padding: const EdgeInsets.symmetric(horizontal: 2),
           child: Material(
             color: fil,
             borderRadius: BorderRadius.circular(4),
@@ -93,6 +93,8 @@ class _Module extends StatelessWidget {
   Widget _contenu() {
     return Column(
       children: [
+        // Occupe toute la largeur : les trois modules ont la même taille.
+        const SizedBox(width: double.infinity),
         const _Vis(angle: pi / 5),
         const SizedBox(height: 14),
         Icon(_iconeDomaine(borne.domaine), color: Colors.white, size: 30),

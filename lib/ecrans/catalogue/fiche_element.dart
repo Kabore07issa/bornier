@@ -59,9 +59,9 @@ class EcranFiche extends StatelessWidget {
     );
   }
 
-  /// « debit_max » devient « Debit max ».
+  /// « debit_max » devient « Débit max ».
   String _lisible(String cle) {
-    final mots = cle.replaceAll('_', ' ');
+    final mots = cle.replaceAll('_', ' ').replaceFirst('debit', 'débit');
     return mots.isEmpty ? mots : mots[0].toUpperCase() + mots.substring(1);
   }
 }
