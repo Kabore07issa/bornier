@@ -98,6 +98,9 @@ flutter build apk --release --target-platform android-arm,android-arm64
 
 Le fichier produit est `build/app/outputs/flutter-apk/app-release.apk`.
 
+Une copie est rangée dans `livrables/`, un dossier que Git ignore. Elle a été installée et
+lancée le 30 décembre 2026 sur un TECNO KL5 (Android 14).
+
 Pour utiliser une autre adresse de catalogue, il y a deux moyens : l'écran
 Réglages, ou une option à la compilation.
 
