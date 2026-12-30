@@ -1,8 +1,8 @@
 # Enquête de terrain : fiche de relevé
 
 Le sujet demande une visite réelle et au moins 10 équipements ou composants
-réels, avec une photo de chacun. Ils s'ajoutent aux 14 éléments fournis par
-l'enseignant.
+réels, avec une photo de chacun. Ils s'ajoutent aux 14 éléments déjà dans le
+catalogue.
 
 ## Avant de partir
 
@@ -28,19 +28,19 @@ Noter aussi le lieu, la date et le nom de la personne rencontrée.
 ## Au retour
 
 1. Réduire les photos (environ 1000 pixels de large) et les placer dans
-   `catalogue/photos/`, par exemple `catalogue/photos/t01.jpg`.
+   `catalogue/photos/`, par exemple `catalogue/photos/v01.jpg`.
 2. Ajouter chaque équipement dans la liste `elements` de
    `catalogue/catalogue.json` :
 
    ```json
    {
-     "id": "t01",
+     "id": "v01",
      "nom": "Nom et modèle relevés",
      "categorie": "reseau",
      "description": "À quoi sert cet équipement, en une phrase.",
      "caracteristiques": { "ports": "24", "alimentation": "230 V" },
      "prix_indicatif_fcfa": 45000,
-     "photo": "https://raw.githubusercontent.com/COMPTE/DEPOT/main/catalogue/photos/t01.jpg"
+     "photo": "https://raw.githubusercontent.com/Kabore07issa/bornier/main/catalogue/photos/v01.jpg"
    }
    ```
 

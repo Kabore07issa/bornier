@@ -126,12 +126,13 @@ dart test test/calculs_electronique_test.dart test/calculs_reseaux_test.dart tes
 
 ## Catalogue
 
-Adresse : **À COMPLÉTER** après la publication du dépôt. L'adresse prévue dans
-[lib/donnees/configuration.dart](lib/donnees/configuration.dart) est
-`https://raw.githubusercontent.com/Kabore07issa/bornier/main/catalogue/catalogue.json`.
+Adresse chargée par l'application :
+<https://raw.githubusercontent.com/Kabore07issa/bornier/main/catalogue/catalogue.json>
 
-- **À COMPLÉTER** : les 14 éléments actuels sont provisoires. Ils doivent être
-  remplacés par ceux du fichier `catalogue_techkit.json` de l'enseignant.
+- Le fichier de départ `catalogue_techkit.json`, cité dans l'annexe C, ne nous a
+  pas été remis. Les 14 éléments actuels ont donc été rédigés au format de cette
+  annexe : 5 pour les réseaux, 5 composants et 4 pour les télécoms. Le premier
+  est l'exemple de l'annexe. Les prix sont indicatifs et fictifs.
 - **À COMPLÉTER** : 10 équipements relevés sur le terrain, avec leurs photos.
   La marche à suivre est dans [docs/enquete_terrain.md](docs/enquete_terrain.md).
 - Lieu de la visite : **À COMPLÉTER**
