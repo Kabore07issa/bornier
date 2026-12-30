@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "id": "exemple-1",
+    "date": "2026-12-08T00:00:00.000",
+    "site": "Salle informatique de l'école",
+    "domaine": "Réseaux",
+    "type": "Installation",
+    "description": "Ajout de 40 postes : un sous-réseau séparé est créé pour la salle, puis les adresses sont attribuées par le serveur DHCP.",
+    "statut": "Terminée",
+    "dureeMinutes": 180,
+    "materiel": ["Commutateur 48 ports", "Câble UTP catégorie 6", "Connecteurs RJ45"],
+    "calculLie": "IPv4 192.168.10.77/26 : réseau 192.168.10.64"
+  },
+  {
+    "id": "exemple-2",
+    "date": "2026-12-15T00:00:00.000",
+    "site": "Liaison Wi-Fi entre deux bâtiments",
+    "domaine": "Télécoms",
+    "type": "Mesure",
+    "description": "Vérification de la liaison avant la pose des antennes. La marge est faible : prévoir des antennes de plus grand gain si la pluie coupe le lien.",
+    "statut": "En cours",
+    "dureeMinutes": 95,
+    "materiel": ["Deux antennes 12 dBi", "Analyseur de spectre"],
+    "calculLie": "Liaison 10 km à 2400 MHz : marge 5,96 dB, liaison possible"
+  },
+  {
+    "id": "exemple-3",
+    "date": "2026-12-22T00:00:00.000",
+    "site": "Atelier de maintenance",
+    "domaine": "Électronique",
+    "type": "Dépannage",
+    "description": "Le voyant d'une alimentation 5 V ne s'allume plus. La LED et sa résistance série sont à remplacer.",
+    "statut": "Planifiée",
+    "dureeMinutes": 45,
+    "materiel": ["LED rouge 5 mm", "Résistance 150 Ω"],
+    "calculLie": "LED 2 V, 20 mA sous 5 V : R = 150,00 Ω, P = 60,00 mW"
+  }
+]
