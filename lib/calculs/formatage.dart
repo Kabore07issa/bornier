@@ -16,10 +16,21 @@ double lireNombre(String texte) {
   return nombre;
 }
 
+/// Des entrées démesurées peuvent dépasser la capacité d'un double et donner
+/// l'infini. Lève alors [ArgumentError], affichée comme les autres erreurs.
+void verifierFini(double valeur) {
+  if (!valeur.isFinite) {
+    throw ArgumentError(
+      'Résultat hors limites : vérifiez les valeurs saisies.',
+    );
+  }
+}
+
 /// Écrit un nombre à la française, avec [decimales] chiffres après la virgule.
 /// Une valeur trop petite ou trop grande passe en puissance de 10, pour ne
 /// jamais afficher « 0,00 » à la place d'une valeur non nulle.
 String formaterNombre(double valeur, int decimales) {
+  verifierFini(valeur);
   final fixe = valeur.toStringAsFixed(decimales);
   final arrondiAZero = valeur != 0 && double.parse(fixe) == 0;
   if (arrondiAZero || valeur.abs() >= 1e12) {
@@ -28,6 +39,17 @@ String formaterNombre(double valeur, int decimales) {
     return '${parties[0].replaceFirst('.', ',')} × 10${_enExposant(exposant)}';
   }
   return fixe.replaceFirst('.', ',');
+}
+
+/// Écrit un nombre sans zéro inutile : 2.5 -> « 2,5 », 10.0 -> « 10 ».
+String formaterCompact(double valeur) {
+  return '$valeur'.replaceFirst(RegExp(r'\.0$'), '').replaceFirst('.', ',');
+}
+
+/// Sépare les milliers par une espace insécable : 12500 -> « 12 500 ».
+String formaterEntier(int valeur) {
+  final milliers = RegExp(r'\B(?=(\d{3})+$)');
+  return '$valeur'.replaceAll(milliers, '\u00A0');
 }
 
 String _enExposant(int n) {
@@ -59,6 +81,7 @@ String formaterAvecPrefixe(double valeur, String unite, int decimales) {
 
 /// 125 s -> « 2 min 5 s », 3700 s -> « 1 h 1 min 40 s ».
 String formaterDuree(double secondes) {
+  verifierFini(secondes);
   final total = secondes.round();
   final heures = total ~/ 3600;
   final minutes = total % 3600 ~/ 60;

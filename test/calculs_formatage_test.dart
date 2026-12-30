@@ -41,6 +41,18 @@ void main() {
     expect(formaterAvecPrefixe(0, 'V', 1), '0,0 V');
   });
 
+  test('Un résultat infini est refusé', () {
+    expect(() => formaterNombre(double.infinity, 2), throwsArgumentError);
+    expect(() => formaterDuree(double.infinity), throwsArgumentError);
+  });
+
+  test('Entiers et nombres compacts', () {
+    expect(formaterEntier(350), '350');
+    expect(formaterEntier(4294967294), '4\u00A0294\u00A0967\u00A0294');
+    expect(formaterCompact(2.5), '2,5');
+    expect(formaterCompact(10), '10');
+  });
+
   test('Durées et dates', () {
     expect(formaterDuree(40), '0 min 40 s');
     expect(formaterDuree(125), '2 min 5 s');
