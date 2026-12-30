@@ -1,0 +1,41 @@
+name: bornier
+description: "Bornier, la boîte à outils du technicien EIT"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  http: ^1.7.0
+  shared_preferences: ^2.5.6
+  share_plus: ^13.3.1
+  connectivity_plus: ^7.3.2
+  flutter_localizations:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  test: ^1.32.0
+  flutter_launcher_icons: ^0.14.4
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/interventions_exemples.json
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/polices/roboto-regular.ttf
+        - asset: assets/polices/roboto-medium.ttf
+          weight: 500
+        - asset: assets/polices/roboto-bold.ttf
+          weight: 700
+    - family: RobotoCondensed
+      fonts:
+        - asset: assets/polices/robotocondensed-regular.ttf
+        - asset: assets/polices/robotocondensed-bold.ttf
+          weight: 700
