@@ -39,3 +39,9 @@ flutter:
         - asset: assets/polices/robotocondensed-regular.ttf
         - asset: assets/polices/robotocondensed-bold.ttf
           weight: 700
+
+flutter_launcher_icons:
+  android: true
+  image_path: assets/icone/icone.png
+  adaptive_icon_background: "#F5B700"
+  adaptive_icon_foreground: assets/icone/icone_avant_plan.png
